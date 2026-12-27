@@ -9,8 +9,9 @@
 *.pem
 *.key
 
-# ── Local tool settings ──
-.claude/
+# ── Local tool settings (the agent skills are part of the project) ──
+.claude/*
+!.claude/skills/
 
 # ── Python / backend ──
 __pycache__/

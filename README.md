@@ -2,7 +2,49 @@
 
 A full-stack web app that sells small AI automations on prepaid credits. A free conversational diagnostic interviews a business owner about their work, then points them to the products that fit, or says honestly that none do.
 
-> **Status: finished.** Built in 2026 and no longer maintained. It is published to be read, not deployed. Dependencies are pinned to mid-2026 versions, so update them before running this anywhere public.
+**Deployed at [agorem.app](https://agorem.app)**, with separate staging and production environments. Built solo, from an empty repo to production in six weeks, by directing AI agents through a strict, spec-first pipeline.
+
+## How it was built: BRD → SPEC → TODO → code
+
+The development loop is strict, and every change flows through it. Don't skip to code.
+
+```
+RAW IDEA  →  BRD.md  →  SPEC.md  →  todo.md  →  CODE  →  project_context.md
+             what       how         tasks       build     current state
+             and why
+```
+
+**Core rules**
+
+- **No coding without a SPEC.** Every feature is specified in SPEC.md before any code is written.
+- **No SPEC without a BRD.** Every feature has business requirements in BRD.md before it is specified.
+- **No editing todo.md before the SPEC.** Tasks come from the specification, not the other way around.
+- **The BRD is always the entry point.** All changes start there, and SPEC.md and todo.md are updated to match.
+
+| File | Purpose | Who updates it |
+|---|---|---|
+| BRD.md | Business intent (WHAT + WHY) | Human + AI assist |
+| SPEC.md | Behavior + technical design (HOW) | AI + engineers |
+| todo.md | Execution plan (tasks) | AI + engineers |
+| project_context.md | Current state (version, status) | AI after code changes |
+
+**How a change moves**
+
+- **Small change:** edit the BRD, update the SPEC, update todo.md, then code.
+- **New feature:** raw idea → `/brd` → `/spec` → `/todo` → `/backend` and `/frontend` → tests → review.
+
+Each step has its own agent skill, a written set of rules the AI agent loads before it starts:
+
+| Step | Skill | What it does |
+|---|---|---|
+| Plan | [brd](.claude/skills/brd/SKILL.md) | Turns a raw idea into business requirements. No technical details, no invented features |
+| | [spec](.claude/skills/spec/SKILL.md) | Turns the BRD section into exact behavior, edge cases, API, and data model |
+| | [todo](.claude/skills/todo/SKILL.md) | Breaks the SPEC into small tasks, grouped by layer |
+| Build | [backend](.claude/skills/backend/SKILL.md), [frontend](.claude/skills/frontend/SKILL.md), [db](.claude/skills/db/SKILL.md), [design](.claude/skills/design/SKILL.md) | Write the code to the project's own architecture and design rules |
+| Check | [qa](.claude/skills/qa/SKILL.md), [reviewer](.claude/skills/reviewer/SKILL.md), [security](.claude/skills/security/SKILL.md) | Test, review, and audit every change |
+| Ship | [devops](.claude/skills/devops/SKILL.md) | CI, environments, and deployment |
+
+Nothing merges without my approval. A change goes to staging through a pull request with every test passing, gets checked there by hand, and only then is promoted to production.
 
 ## The products
 
@@ -59,7 +101,7 @@ More detail is in [backend/README.md](backend/README.md) and [frontend/README.md
 
 ## About this copy
 
-This is a cleaned snapshot of a private repository, which is why it starts from a single commit. Planning documents, pricing work, and sample files were left out, and server addresses were replaced with placeholders. Some code comments still mention documents that are not here, such as `SPEC.md`, `BRD.md`, and `CLAUDE.md`.
+This is a cleaned snapshot of a private repository, which is why it starts from a single commit. Pricing work and sample files were left out, and server addresses were replaced with placeholders.
 
 ## License
 
