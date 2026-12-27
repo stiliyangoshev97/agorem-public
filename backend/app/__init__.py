@@ -1,0 +1,1 @@
+"""Agorem backend application package."""

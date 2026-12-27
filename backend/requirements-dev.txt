@@ -1,0 +1,5 @@
+# Test + CI tooling (post-MVP suite). Install alongside requirements.txt:
+#   .venv/bin/pip install -r requirements-dev.txt
+# httpx is already in requirements.txt (used at runtime for Turnstile siteverify).
+pytest==8.4.2
+pytest-asyncio==0.24.0

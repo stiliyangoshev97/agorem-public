@@ -1,0 +1,27 @@
+# Local infra for Agorem dev: Postgres 17 + pgvector and Redis.
+# (Docker is optional — you can also run a local Postgres 17 + pgvector directly, as the
+#  dev machine does. The backend falls back to in-memory rate limiting when REDIS_URL is unset.)
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: agorem
+      POSTGRES_USER: agorem
+      POSTGRES_PASSWORD: agorem
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agorem -d agorem"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:

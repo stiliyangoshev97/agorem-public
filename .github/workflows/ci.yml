@@ -1,0 +1,109 @@
+# Agorem CI: the merge gate (SPEC: Cross-Cutting -> Testing & CI §5).
+#
+# Two jobs run in parallel; both must pass. The backend job runs the full pytest suite against a real
+# Postgres + pgvector service (the suite refuses SQLite and self-migrates via alembic in conftest). The
+# frontend job typechecks and builds. Dependency audits run advisory (non-blocking) until a clean baseline
+# is triaged, then they flip to blocking. ruff / mypy / eslint / vitest / Playwright are deferred: the
+# toolchain is not yet configured in the repo, so wiring them as gates now would fail on un-linted code.
+#
+# Unit + integration tests are offline and free: Claude, Stripe, Resend, the PDF renderer, and libmagic are
+# all faked or lazy, and no REDIS_URL is set (the in-memory counters/budget path, which is the active
+# single-process production path). CI needs only a Postgres service, no secrets.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A newer push to the same ref cancels the in-flight run, so a branch never queues stale checks.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (pytest + pgvector)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      # The suite binds its engine to this URL at conftest import (it refuses any DB whose name lacks
+      # "test"). agorem_test is pre-created by the service below; conftest also self-creates if missing.
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/agorem_test
+      TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/agorem_test
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: agorem_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      # conftest also self-migrates, but running alembic as its own gate means a broken migration fails
+      # HERE (clearly labelled) instead of buried in test collection. It reads DATABASE_URL (job env above).
+      - name: Run migrations (real alembic, creates the pgvector extension)
+        run: alembic upgrade head
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Dependency audit (advisory)
+        continue-on-error: true
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
+
+  frontend:
+    name: Frontend (typecheck + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `npm run build` is `tsc --noEmit && vite build`: it gates both type errors and a broken build.
+      - name: Typecheck and build
+        run: npm run build
+
+      - name: Dependency audit (advisory)
+        continue-on-error: true
+        run: npm audit --omit=dev

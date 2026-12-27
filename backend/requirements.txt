@@ -1,0 +1,66 @@
+# Agorem backend, Python 3.13. Exact-pinned to the tested set (launch lock).
+# Direct dependencies are pinned to the versions the test suite was run against.
+# Re-pin deliberately: bump a line, run the suite, commit.
+
+# Core framework
+fastapi==0.136.3
+uvicorn[standard]==0.48.0
+
+# Database (async)
+sqlalchemy[asyncio]==2.0.50
+asyncpg==0.31.0
+alembic==1.18.4
+pgvector==0.4.2            # Knowledge Assistant retrieval (Vector(1536) + HNSW cosine); also replays migration 0006
+
+# Validation / settings
+pydantic==2.13.4
+pydantic-settings==2.14.1
+email-validator==2.3.0
+python-multipart==0.0.30
+
+# AI — Anthropic is the sole provider for all GENERATION/REASONING. Every such call via app/core/claude_client.py.
+# Two auth backends selectable via CLAUDE_AUTH_MODE:
+#   api          — production: anthropic SDK → ANTHROPIC_API_KEY (per-token billed)
+#   subscription — local dev: claude-agent-sdk → the logged-in `claude` CLI (Pro/Max credits, no API spend)
+anthropic==0.105.2
+claude-agent-sdk==0.2.87
+langgraph==1.2.2
+langchain==1.3.2
+langchain-anthropic==1.4.4
+langchain-core==1.4.0
+# Embeddings — the ONE non-Anthropic AI, retrieval only (the Knowledge Assistant), never generation.
+# OpenAI text-embedding-3-small (1536-dim) via app/core/embeddings.py (guarded, counted into the kill-switch).
+openai==2.40.0
+python-docx==1.2.0        # read the .docx source documents (scripts/issue_agreement.py)
+
+# Auth / security
+PyJWT==2.13.0
+bcrypt==5.0.0
+nh3==0.3.5                # HTML/text sanitisation (security feature)
+slowapi==0.1.9           # rate limiting (Redis-backed in prod, in-memory fallback in dev)
+redis==8.0.0
+
+# External services
+httpx==0.28.1            # async HTTP (Turnstile siteverify, etc.)
+stripe==15.2.0
+resend==2.30.1
+weasyprint==69.0        # server-side PDF for the signed agreement (lazy import; needs system pango/cairo,
+                        #   e.g. `brew install pango` on macOS). smoke_agreements injects a fake PDF backend.
+
+# AI Agreements (upload hardening + canonical-PDF signing). Both imported lazily so the app boots
+# without them; required to verify/extract an uploaded PDF and to append the evidence page.
+pypdf==6.13.0            # read/merge PDFs server-side (page count, text extract, evidence page append, signature overlay merge)
+python-magic==0.4.27     # magic-byte upload type verification (needs system libmagic, `brew install libmagic`)
+reportlab==4.5.1         # draw the placed signature overlay (image at PDF coords) for on-document signing; merged onto the page via pypdf
+Pillow==12.2.0           # validate + decode the signature PNG (AI Agreements); verify + downscale invoice/receipt photos before the vision read (Invoices to Spreadsheet)
+pillow-heif==1.4.0       # register the HEIC/HEIF opener with Pillow so a normal iPhone photo (HEIC) is read + downscaled, never bounced (Invoices to Spreadsheet)
+
+# Invoices to Spreadsheet — build the running sheet as a typed XLSX (invoice numbers as text, amounts as
+# numbers, dates as dates) for download + email. Imported lazily so the app boots without it.
+openpyxl==3.1.5          # XLSX generation (the one download format; no CSV)
+
+# Error monitoring — Sentry (app/core/observability.py). No extras: fastapi/starlette are already present,
+# so the FastAPI + Starlette integrations auto-enable on plain sentry-sdk. Configured privacy-first
+# (no PII, no bodies, no frame locals, AI integrations disabled, URL credentials scrubbed); disabled
+# entirely when SENTRY_DSN is empty (dev/CI/test). Verify: scripts/verify_sentry_backend.py.
+sentry-sdk==2.64.0

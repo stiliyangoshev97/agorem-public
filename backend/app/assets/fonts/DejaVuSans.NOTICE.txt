@@ -1,0 +1,17 @@
+DejaVuSans.ttf — DejaVu Sans
+
+Bundled for server-side PDF signature stamping (app/core/pdf.py). The signer's
+free-text notes are drawn as real text onto the contract, and this font covers
+Latin, Cyrillic, and Greek, so a note written in any of those scripts renders
+instead of showing empty boxes. The core PDF fonts (Helvetica and the rest of
+the base-14 set) cover only Latin-1, which is why a Cyrillic note boxed before.
+
+Source: https://dejavu-fonts.github.io/
+Obtained from the matplotlib mirror of the unmodified font file
+(lib/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf).
+sha256: 3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22
+
+License: the DejaVu fonts are free. They are based on the Bitstream Vera fonts
+(Copyright (c) 2003 Bitstream, Inc.), with the DejaVu changes released into the
+public domain. The license permits use, redistribution, and embedding in
+documents. Full text: https://dejavu-fonts.github.io/License.html

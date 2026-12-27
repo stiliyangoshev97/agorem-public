@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/alpha.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1C1813" />
+    <!-- Fonts: Cormorant Garamond (display) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      THIS STATIC BLOCK IS THE SOCIAL CARD. Every link-preview scraper (WhatsApp, LinkedIn, X, Facebook,
+      Telegram, Viber, Messenger) reads it, and none of them execute JavaScript, so the per-route tags that
+      <Seo> upserts inside a useEffect are never seen by any of them. Keep these strings identical to the
+      home hero (i18n `home.hero.headline` and `home.hero.sub`) so the link opens onto the very words it
+      promised. og:title omits the brand on purpose: the platform already renders og:site_name and the
+      domain beside it, and the title is the one line that is never truncated.
+    -->
+    <title>Hand off the work you keep repeating. | Agorem</title>
+    <meta name="description" content="Ready-made tools, each does one job well. Try one free, no card." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://agorem.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Agorem" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="Hand off the work you keep repeating." />
+    <meta property="og:description" content="Ready-made tools, each does one job well. Try one free, no card." />
+    <meta property="og:url" content="https://agorem.app/" />
+    <meta property="og:image" content="https://agorem.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Agorem" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hand off the work you keep repeating." />
+    <meta name="twitter:description" content="Ready-made tools, each does one job well. Try one free, no card." />
+    <meta name="twitter:image" content="https://agorem.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Agorem" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Agorem",
+        "url": "https://agorem.app",
+        "logo": "https://agorem.app/agorem.svg",
+        "description": "Ready-made automation products, each does a single job well, paid for with credits."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Agorem",
+        "url": "https://agorem.app"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

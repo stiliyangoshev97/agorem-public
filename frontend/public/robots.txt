@@ -1,0 +1,9 @@
+# Agorem (https://agorem.app)
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /ask/
+Disallow: /account
+Disallow: /sign
+
+Sitemap: https://agorem.app/sitemap.xml
