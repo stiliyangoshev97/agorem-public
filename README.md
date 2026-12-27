@@ -23,10 +23,10 @@ RAW IDEA  →  BRD.md  →  SPEC.md  →  todo.md  →  CODE  →  project_conte
 
 | File | Purpose | Who updates it |
 |---|---|---|
-| BRD.md | Business intent (WHAT + WHY) | Human + AI assist |
-| SPEC.md | Behavior + technical design (HOW) | AI + engineers |
-| todo.md | Execution plan (tasks) | AI + engineers |
-| project_context.md | Current state (version, status) | AI after code changes |
+| [BRD.md](BRD.md) | Business intent (WHAT + WHY) | Human + AI assist |
+| [SPEC.md](SPEC.md) | Behavior + technical design (HOW) | AI + engineers |
+| [todo.md](todo.md) | Execution plan (tasks) | AI + engineers |
+| project_context.md (not in this copy) | Current state (version, status) | AI after code changes |
 
 **How a change moves**
 
@@ -43,6 +43,13 @@ Each step has its own agent skill, a written set of rules the AI agent loads bef
 | Build | [backend](.claude/skills/backend/SKILL.md), [frontend](.claude/skills/frontend/SKILL.md), [db](.claude/skills/db/SKILL.md), [design](.claude/skills/design/SKILL.md) | Write the code to the project's own architecture and design rules |
 | Check | [qa](.claude/skills/qa/SKILL.md), [reviewer](.claude/skills/reviewer/SKILL.md), [security](.claude/skills/security/SKILL.md) | Test, review, and audit every change |
 | Ship | [devops](.claude/skills/devops/SKILL.md) | CI, environments, and deployment |
+
+**Follow one feature from idea to code: the Knowledge Assistant**
+
+1. [BRD](BRD.md#feature-knowledge-assistant): the problem, who it is for, and what success looks like.
+2. [SPEC](SPEC.md#feature-knowledge-assistant): the exact behavior, limits, edge cases, API, and tables.
+3. [TODO](todo.md#feature-knowledge-assistant-0870--branch-featureknowledge-assistant): the work, broken into tasks and ticked off.
+4. Code: the [backend feature](backend/app/features/knowledge_assistant), its [agent](backend/app/agents/knowledge_answer), and the [frontend](frontend/src/features/knowledge-assistant).
 
 Nothing merges without my approval. A change goes to staging through a pull request with every test passing, gets checked there by hand, and only then is promoted to production.
 
@@ -101,7 +108,7 @@ More detail is in [backend/README.md](backend/README.md) and [frontend/README.md
 
 ## About this copy
 
-This is a cleaned snapshot of a private repository, which is why it starts from a single commit. Pricing work and sample files were left out, and server addresses were replaced with placeholders.
+This is a cleaned snapshot of a private repository, which is why it starts from a single commit. `BRD.md`, `SPEC.md`, and `todo.md` are the real working files, with cost figures and a few private notes removed. Pricing work and sample files were left out, and server addresses were replaced with placeholders.
 
 ## License
 
