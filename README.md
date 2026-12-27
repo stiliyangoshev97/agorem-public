@@ -2,7 +2,9 @@
 
 A full-stack web app that sells small AI automations on prepaid credits. A free conversational diagnostic interviews a business owner about their work, then points them to the products that fit, or says honestly that none do.
 
-**Deployed at [agorem.app](https://agorem.app)**, with separate staging and production environments. Built solo, from an empty repo to production in six weeks, by directing AI agents through a strict, spec-first pipeline.
+**Live at [agorem.vercel.app](https://agorem.vercel.app)**, deployed with separate staging and production environments. The first load can take up to a minute while the server wakes up, and the AI features are switched on for demos.
+
+Built solo, from an empty repo to production in six weeks, by directing AI agents through a strict, spec-first pipeline.
 
 ## How it was built: BRD → SPEC → TODO → code
 
